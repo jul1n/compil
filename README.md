@@ -35,8 +35,9 @@ Aucun identifiant bancaire ni contenu de portefeuille personnel n’est inclus. 
 - `scripts/verify-catalogue.mjs` : contrôles de cohérence et de comportement.
 - Autres scripts : outils de préparation des imports ; certains nécessitent des fichiers de collecte locaux non inclus.
 
-## Version hébergée
+## Versions hébergées
 
-https://compil-bons-plans-julien.syrupygear65.chatgpt.site
+- GitHub Pages (public) : https://jul1n.github.io/compil/
+- Version Sites existante : https://compil-bons-plans-julien.syrupygear65.chatgpt.site
 
-Le déploiement Sites existant est géré séparément. Pousser sur ce dépôt GitHub ne déclenche pas de déploiement automatique.
+Chaque push sur `main` déclenche les contrôles du catalogue puis la publication du contenu de `dist/` sur GitHub Pages. Le déploiement Sites est géré séparément.
