@@ -1,0 +1,8 @@
+node_modules/
+.tools/
+research/
+.env
+.env.*
+!.env.example
+*.tar.gz
+.openai/

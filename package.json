@@ -1,0 +1,9 @@
+{
+  "name": "compil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comparateur personnel des avantages commerçants BoursoBank, Fortuneo, MAAF et IEG.",
+  "scripts": {
+    "test": "node scripts/verify-catalogue.mjs"
+  }
+}

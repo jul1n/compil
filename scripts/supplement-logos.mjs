@@ -1,0 +1,8 @@
+import fs from 'node:fs/promises';import vm from 'node:vm';
+const c=vm.createContext({});vm.runInContext(await fs.readFile('dist/merchant-names.js','utf8'),c);vm.runInContext(await fs.readFile('dist/merchant-logos.js','utf8'),c);
+const normalize=s=>vm.runInContext('merchantNameKey(canonicalMerchant('+JSON.stringify(s)+'))',c);
+const found=vm.runInContext('merchantLogos',c), map={};for(const [k,v]of Object.entries(found))map[normalize(k)]=v;
+const maaf=JSON.parse(await fs.readFile('research/maaf/partners.json','utf8'));const ieg=JSON.parse(await fs.readFile('research/ieg/brands.json','utf8'));
+const rows=[...maaf,...ieg].filter(o=>o.logo);let index=0,bytes=0,added=0;const failures=[];
+async function worker(){while(index<rows.length){const o=rows[index++],key=normalize(o.merchant);if(map[key])continue;try{const r=await fetch(o.logo,{signal:AbortSignal.timeout(15000)});if(!r.ok)continue;const type=r.headers.get('content-type')||'';const ext=type.includes('svg')?'svg':type.includes('png')?'png':type.includes('webp')?'webp':type.includes('jpeg')?'jpg':null;if(!ext)continue;const body=Buffer.from(await r.arrayBuffer());if(body.length>500000)continue;if(ext==='svg'&&/<script|<foreignObject|\son[a-z]+\s*=/i.test(body.toString()))continue;const path='assets/merchants/'+key+'.'+ext;await fs.writeFile('dist/'+path,body);map[key]={path,source:o.logo};bytes+=body.length;added++}catch{failures.push(o.merchant)}}}
+await Promise.all(Array.from({length:6},worker));await fs.writeFile('dist/merchant-logos.js','const merchantLogos = '+JSON.stringify(map,null,2)+';\n');console.log(JSON.stringify({total:Object.keys(map).length,added,bytes,failures}));
