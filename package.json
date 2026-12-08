@@ -4,6 +4,7 @@
   "private": true,
   "description": "Comparateur personnel des avantages commerçants BoursoBank, Fortuneo, MAAF et IEG.",
   "scripts": {
-    "test": "node scripts/verify-catalogue.mjs"
+    "test": "node scripts/verify-catalogue.mjs && node scripts/verify-pwa.mjs",
+    "build": "node scripts/build-pwa.mjs"
   }
 }

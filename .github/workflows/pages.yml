@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build PWA cache
+        run: npm run build
       - name: Check catalogue
         run: npm test
       - uses: actions/configure-pages@v5

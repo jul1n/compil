@@ -41,3 +41,13 @@ Aucun identifiant bancaire ni contenu de portefeuille personnel n’est inclus. 
 - Version Sites existante : https://compil-bons-plans-julien.syrupygear65.chatgpt.site
 
 Chaque push sur `main` déclenche les contrôles du catalogue puis la publication du contenu de `dist/` sur GitHub Pages. Le déploiement Sites est géré séparément.
+
+## Application installable (PWA)
+
+Le bouton « Installer compil » lance l’installation si le navigateur la propose, sinon affiche les étapes adaptées. Sur iPhone/iPad : Safari, Partager, Sur l’écran d’accueil.
+
+Après un premier chargement en ligne, le catalogue, les filtres et les favoris fonctionnent hors connexion. Les logos consultés sont mis en cache à la demande (200 maximum). Les liens vers les programmes nécessitent Internet. Les données restent des relevés ponctuels ; le mode hors connexion ne les actualise pas.
+
+Une nouvelle version prépare son cache puis affiche « Mettre à jour » ; la version utilisée n’est pas remplacée en pleine consultation. Les favoris et offres personnelles restent dans le stockage local du même navigateur et de la même origine.
+
+`npm run build` régénère `dist/sw.js` avec une empreinte des ressources. Le workflow Pages l’exécute avant les tests et la publication. Le cache est limité au chemin de cette application et ne capture aucun site partenaire.
