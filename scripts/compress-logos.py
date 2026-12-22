@@ -1,4 +1,4 @@
-"""Convertit les logos JPG et PNG en WebP à la taille utile, et allège les images incluses dans les SVG.
+"""Convertit les logos JPG et PNG en WebP à la taille utile, sans marges vides, et allège les images incluses dans les SVG.
 
 Usage : python scripts/compress-logos.py   (Pillow requis)
 Les logos s'affichent dans un cadre de 110 x 66 px : 360 px suffisent, même sur un écran haute densité.
@@ -11,18 +11,35 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
 LOGOS = DIST / "merchant-logos.js"
 SIZE = 360
 
 
-def webp(data: bytes) -> bytes:
+def trim(image: Image.Image) -> Image.Image:
+    """Retire les marges blanches ou transparentes, qui rendent le logo minuscule ou décentré."""
+    rgba = image.convert("RGBA")
+    flat = Image.new("RGB", rgba.size, "white")
+    flat.paste(rgba, mask=rgba.getchannel("A"))
+    red, green, blue = flat.split()
+    darkest = ImageChops.darker(ImageChops.darker(red, green), blue)
+    box = darkest.point(lambda v: 255 if v < 244 else 0).getbbox()
+    if not box:
+        return image
+    pad = max(1, round(max(box[2] - box[0], box[3] - box[1]) * 0.015))
+    box = (max(0, box[0] - pad), max(0, box[1] - pad), min(image.width, box[2] + pad), min(image.height, box[3] + pad))
+    return image.crop(box)
+
+
+def webp(data: bytes, crop: bool = False) -> bytes:
     image = Image.open(io.BytesIO(data))
     image.load()
     alpha = image.mode in ("RGBA", "LA", "PA") or "transparency" in image.info
     image = image.convert("RGBA" if alpha else "RGB")
+    if crop:
+        image = trim(image)
     image.thumbnail((SIZE, SIZE), Image.LANCZOS)
     out = io.BytesIO()
     image.save(out, "WEBP", quality=84, method=5)
@@ -54,7 +71,7 @@ def convert(entry: dict) -> None:
     if path.suffix.lower() == ".webp":
         return
     target = path.with_suffix(".webp")
-    target.write_bytes(webp(path.read_bytes()))
+    target.write_bytes(webp(path.read_bytes(), crop=True))
     entry["path"] = target.relative_to(DIST).as_posix()
 
 
