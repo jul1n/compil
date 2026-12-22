@@ -29,10 +29,13 @@ Relevés ponctuels des 7 et 8 décembre 2026 ; pas de synchronisation automatiqu
 
 Aucun identifiant bancaire ni contenu de portefeuille personnel n’est inclus. Les logos et marques restent la propriété de leurs titulaires. Les pages brutes de collecte et fichiers temporaires ne sont pas versionnés ici.
 
+Les offres dont la fin de validité est passée sont signalées « Offre expirée » ; celles dont toutes les dates citées sont passées, « Dates passées ». Au-delà de 30 jours, chaque offre indique l’ancienneté de son relevé (`dist/offer-dates.js`).
+
 ## Organisation
 
 - `dist/` : application, données et ressources statiques.
 - `scripts/verify-catalogue.mjs` : contrôles de cohérence et de comportement.
+- `scripts/compress-logos.py` : convertit les logos en WebP, à relancer après un import de logos.
 - Autres scripts : outils de préparation des imports ; certains nécessitent des fichiers de collecte locaux non inclus.
 
 ## Versions hébergées

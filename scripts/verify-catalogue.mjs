@@ -56,6 +56,14 @@ const result=vm.runInContext(`(()=>{
  must(allImportedOffers.some(o=>o.program==='ieg'&&o.merchant==='Carrefour'&&o.value===5),'Verified Carrefour rate');
  must(allImportedOffers.some(o=>o.program==='ieg'&&o.merchant==='C&A'&&o.value===10),'Verified C&A rate');
  must(safeURL('javascript:alert(1)')===null,'Unsafe link');
+ const dated=(conditions,extra={})=>({merchant:'Test',conditions,expires:'',...extra});
+ must(expired(dated("Offre valable jusqu'au 07/12/2020")),'Written end date must expire the offer');
+ must(!expired(dated("Offre valable jusqu’au 31 décembre 2099")),'Future written end date');
+ must(expired(dated('',{expires:'2020-01-01'}))&&!expired(dated('',{expires:'2099-01-01'})),'Explicit end date');
+ must(!expired(dated('Remise relevée le 07/12/2020.'))&&!datesPassed(dated('Avantage relevé dans l’index des marques Avantages IEG le 07/12/2026.')),'Collection date is not an end date');
+ must(!datesPassed(dated('Autorisation délivrée par le CNAPS le 17/07/2019.')),'Legal date is not an end date');
+ must(stale(dated('',{checked:'2020-01-01'}))&&!stale(dated('',{checked:today()})),'Old collection flagged');
+ must(freshnessNotice(allImportedOffers).includes('Données relevées il y a'),'Data age shown');
  return {offers:allImportedOffers.length,merchants:new Set(allImportedOffers.map(o=>norm(o.merchant))).size,logos:Object.keys(merchantLogos).length,programmes:Object.fromEntries(programs.map(p=>[p.id,catalogueCount(p.id)]))};
 })()`,c);
 vm.runInContext('Object.values(merchantLogos)',c).forEach(o=>assert(fs.existsSync('dist/'+o.path),'Missing logo '+o.path));
