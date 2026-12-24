@@ -54,3 +54,7 @@ Après un premier chargement en ligne, le catalogue, les filtres et les favoris 
 Une nouvelle version prépare son cache puis affiche « Mettre à jour » ; la version utilisée n’est pas remplacée en pleine consultation. Les favoris et offres personnelles restent dans le stockage local du même navigateur et de la même origine.
 
 `npm run build` régénère `dist/sw.js` avec une empreinte des ressources. Le workflow Pages l’exécute avant les tests et la publication. Le cache est limité au chemin de cette application et ne capture aucun site partenaire.
+
+## Licence
+
+Le code est sous [licence MIT](LICENSE). En sont exclus les offres relevées, les noms, les logos et les images des enseignes et des programmes, qui appartiennent à leurs propriétaires.
