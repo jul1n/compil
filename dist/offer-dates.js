@@ -14,7 +14,7 @@ function writtenDates(o) {
   if (offerDates.has(o)) return offerDates.get(o);
   const text = `${o.title || ''} ${o.conditions || ''}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'")
     // Date du relevé, et non de l'offre.
-    .replace(new RegExp(String.raw`(?:releve|connecte|controle|verifie|delivree?)[^.;]{0,60}? le ${DATE}`, 'g'), ' ');
+    .replace(new RegExp(String.raw`(?:releve|connecte|controle|verifie|delivree?|fournie?)[^.;]{0,60}? le ${DATE}`, 'g'), ' ');
   const ends = [...text.matchAll(new RegExp(String.raw`(?:valables?|profitez-en|offre valable du [^.;]{4,25}) (?:jusqu'au|avant le|au) ${DATE}`, 'g'))].map(isoDate).filter(Boolean);
   const all = [...text.matchAll(new RegExp(DATE, 'g'))].map(isoDate).filter(Boolean);
   const result = { end: ends.sort().at(-1) || '', last: all.sort().at(-1) || '' };

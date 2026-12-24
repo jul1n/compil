@@ -2,7 +2,7 @@ import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:asser
 const nodes={};
 const node=s=>nodes[s]??={value:s==='#amount'?'100':s==='#category'?'all':s==='#sort'?'programs':'',innerHTML:'',textContent:'',style:{},classList:{toggle(){}},scrollIntoView(){}};
 const c=vm.createContext({document:{querySelector:node},localStorage:{getItem(){return null}},console,Intl,Date,Map,Set,URL,setTimeout,crypto:globalThis.crypto});
-const html=fs.readFileSync('dist/index.html','utf8');const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+const html=fs.readFileSync('dist/index.html','utf8');assert(!/offerform|emptyadd|data-add/.test(html+fs.readFileSync('dist/app.js','utf8')),'Adding offers must stay disabled');const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
 for(const name of scripts)vm.runInContext(fs.readFileSync('dist/'+name,'utf8'),c,{filename:name});
 const result=vm.runInContext(`(()=>{
  const must=(v,s)=>{if(!v)throw Error(s)};
@@ -58,6 +58,9 @@ const result=vm.runInContext(`(()=>{
  must(safeURL('javascript:alert(1)')===null,'Unsafe link');
  const dated=(conditions,extra={})=>({merchant:'Test',conditions,expires:'',...extra});
  must(expired(dated("Offre valable jusqu'au 07/12/2020")),'Written end date must expire the offer');
+ const yesterday=new Date(Date.now()-86400000).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+ must(!datesPassed(dated('Offre transcrite depuis la photo de l’application fournie le '+yesterday)),'Capture date must not mark the offer as passed');
+ must(datesPassed(dated('Séances du '+yesterday)),'Real past date must still be flagged');
  must(!expired(dated("Offre valable jusqu’au 31 décembre 2099")),'Future written end date');
  must(expired(dated('',{expires:'2020-01-01'}))&&!expired(dated('',{expires:'2099-01-01'})),'Explicit end date');
  must(!expired(dated('Remise relevée le 07/12/2020.'))&&!datesPassed(dated('Avantage relevé dans l’index des marques Avantages IEG le 07/12/2026.')),'Collection date is not an end date');
