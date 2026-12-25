@@ -20,7 +20,7 @@ npm test
 
 - Recherche par enseigne, regroupement des plateformes et taux distincts.
 - Filtres de catégories en icônes, détails des offres et liens vers les sources.
-- Favoris et offres personnelles conservés dans le navigateur, import/export JSON.
+- Favoris conservés dans le navigateur, import/export JSON.
 - Chargement par lots de 60 enseignes et logos conservés localement.
 
 ## Données
@@ -41,6 +41,7 @@ Les offres dont la fin de validité est passée sont signalées « Offre expiré
 ## Versions hébergées
 
 - GitHub Pages (public) : https://jul1n.github.io/compil/
+- Page de présentation : https://jul1n.github.io/compil/decouvrir/ (`dist/decouvrir/`, seulement les offres lues sur des pages publiques le 7 décembre 2026 ; `node scripts/extraire-decouvrir.mjs` refait l’extrait)
 - Version Sites existante : https://compil-bons-plans-julien.syrupygear65.chatgpt.site
 
 Chaque push sur `main` déclenche les contrôles du catalogue puis la publication du contenu de `dist/` sur GitHub Pages. Le déploiement Sites est géré séparément.
@@ -51,7 +52,7 @@ Le bouton « Installer compil » lance l’installation si le navigateur la prop
 
 Après un premier chargement en ligne, le catalogue, les filtres et les favoris fonctionnent hors connexion. Les logos consultés sont mis en cache à la demande (200 maximum). Les liens vers les programmes nécessitent Internet. Les données restent des relevés ponctuels ; le mode hors connexion ne les actualise pas.
 
-Une nouvelle version prépare son cache puis affiche « Mettre à jour » ; la version utilisée n’est pas remplacée en pleine consultation. Les favoris et offres personnelles restent dans le stockage local du même navigateur et de la même origine.
+Une nouvelle version prépare son cache puis affiche « Mettre à jour » ; la version utilisée n’est pas remplacée en pleine consultation. Les favoris restent dans le stockage local du même navigateur et de la même origine.
 
 `npm run build` régénère `dist/sw.js` avec une empreinte des ressources. Le workflow Pages l’exécute avant les tests et la publication. Le cache est limité au chemin de cette application et ne capture aucun site partenaire.
 

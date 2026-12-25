@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>compil’ : quelle remise pèse le plus lourd ?</title>
+<meta name="description" content="Choisissez des enseignes et un panier, posez leurs offres sur la balance : compil’ montre laquelle vous fait économiser le plus.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://jul1n.github.io/compil/decouvrir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Quelle remise pèse le plus lourd ?">
+<meta property="og:description" content="De vraies offres, un panier, une balance. compil’ compare avant que vous achetiez.">
+<meta property="og:url" content="https://jul1n.github.io/compil/decouvrir/">
+<meta property="og:image" content="https://jul1n.github.io/compil/decouvrir/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une balance de comptoir noire compare les économies de deux enseignes.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("compil-decouvrir-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+<script src="page.js" type="module"></script>
+</head>
+<body>
+<a class="saut" href="#ticket">Aller au comparatif</a>
+<header>
+  <a class="marque" href="../">compil’</a>
+  <nav aria-label="Navigation principale">
+    <button type="button" id="theme" class="js-seul">Thème sombre</button>
+    <a href="../">Ouvrir l’application</a>
+  </nav>
+</header>
+<main>
+  <section class="comptoir" id="comptoir" aria-labelledby="titre">
+    <h1 id="titre">Quelle remise pèse le plus lourd&nbsp;?</h1>
+    <div id="scene" class="scene">
+      <svg class="repli" viewBox="0 0 600 400" role="img" aria-label="Une balance de comptoir : le plateau de droite, plus chargé, descend.">
+        <path d="M205 385h190l-38-150H243z"/><path d="M112 222L488 262" stroke="#777" stroke-width="13" stroke-linecap="round"/><path d="M112 222v-42M488 262v-42" stroke="#777" stroke-width="11"/>
+        <path d="M22 168h180c-10 22-40 28-90 28s-80-6-90-28zM398 208h180c-10 22-40 28-90 28s-80-6-90-28z" fill="#999"/>
+        <rect x="58" y="88" width="108" height="72"/><rect x="434" y="96" width="108" height="72" fill="#d5d5d2" stroke="#111" stroke-width="3"/>
+        <circle cx="300" cy="150" r="84"/><circle cx="300" cy="150" r="70" fill="#fff"/><path d="M248 132a55 55 0 0 1 104 0" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="3 9"/><path d="M300 162l26-46" stroke="#c3210f" stroke-width="6"/>
+      </svg>
+    </div>
+    <section id="ticket" class="ticket" aria-labelledby="ticket-titre" tabindex="-1">
+      <h2 id="ticket-titre">Meubles</h2>
+      <p class="date">Offres MAAF Privilèges relevées le 07/12/2026, à vérifier.</p>
+      <ul id="lignes">
+        <li><b>Maisons du Monde</b> −5 %, soit 25,00 € pour 500 €</li>
+        <li><b>Conforama</b> −4 %, soit 20,00 € pour 500 €</li>
+        <li><b>But</b> −4 %, soit 20,00 € pour 500 €</li>
+        <li><b>Ikea</b> −3 %, soit 15,00 € pour 500 €</li>
+      </ul>
+      <p id="total" class="total">Écart : 10,00 €</p>
+      <fieldset id="dates" class="dates js-seul"><legend>Passage en caisse</legend></fieldset>
+      <p class="mention">Économie indicative sur le montant éligible. Rien ne garantit que les remises se cumulent.</p>
+    </section>
+    <form class="caisse js-seul" aria-label="Réglages de la pesée">
+      <p id="message" role="status"></p>
+      <div class="champ">
+        <label for="enseigne">Ajouter une enseigne, parmi 151</label>
+        <input id="enseigne" list="liste" type="text" autocomplete="off" spellcheck="false" placeholder="Ex. : Truffaut"><datalist id="liste"></datalist>
+        <div class="rapides" id="rapides" role="group" aria-label="Exemples par rayon"></div>
+      </div>
+      <div class="champ panier">
+        <label for="panier">Panier</label><output id="valeur" for="panier">500&nbsp;€</output>
+        <input id="panier" type="range" min="10" max="1000" step="10" value="500">
+        <p class="geste">Glissez une carte sur un plateau, ou à côté pour tourner.</p>
+      </div>
+      <button type="button" id="peser">Trouver la meilleure offre</button>
+    </form>
+  </section>
+
+  <section class="recit" id="rouleau" aria-label="Les offres sur un ticket">
+    <div class="fixe"><div class="toile" id="toile-rouleau"></div><p class="bulle" id="bulle" hidden></p></div>
+    <div class="etapes">
+      <article style="--h:120"><div><h2>151 enseignes sur un seul ticket</h2><p>Une ligne par enseigne, avec sa meilleure remise. Les plus fortes en premier, comme le tri «&nbsp;Économie estimée&nbsp;» de l’application. Continuez, il se déroule.</p></div></article>
+      <article style="--h:160"><div><h2>70 enseignes se pèsent</h2><p class="js-seul" id="invite">Une ligne vous intéresse&nbsp;? Touchez-la&nbsp;: elle part sur la balance.</p><p>Le calcul tient en une ligne : panier × taux ÷ 100.</p></div></article>
+      <article style="--h:160"><div><h2>81 sont à lire</h2><p>Tarifs spéciaux, «&nbsp;jusqu’à&nbsp;», remises sur certains produits : compil’ ne leur invente pas de montant et renvoie à leurs conditions.</p></div></article>
+      <article style="--h:120"><div><h2>60 centimètres</h2><p>C’est la longueur qu’aurait ce ticket imprimé à 4&nbsp;mm par ligne. Dans l’application, on tape un nom et seule la bonne ligne reste.</p></div></article>
+    </div>
+    <label class="calme-seul derouler">Dérouler le ticket <input type="range" id="derouler" min="0" max="100" value="12"></label>
+    <pre class="secours" tabindex="0" aria-label="Premières lignes du ticket">We are Fitness ................. −30 %
+TEAMAXE ........................ −17 %
+DEKRA NORISKO .................. −15 %
+Europcar ....................... −15 %
+Comtesse du Barry .............. −12 %
+Pierre &amp; vacances .............. −10 %</pre>
+  </section>
+
+  <section class="recit essais" id="essais" aria-label="Quatre essais sur la balance">
+    <div class="fixe"><div class="toile" id="toile-essais"></div></div>
+    <div class="etapes">
+      <article style="--h:220"><div><h2>Le panier grossit, l’ordre ne bouge pas</h2><p>Maisons du Monde, −5&nbsp;%, contre Ikea, −3&nbsp;%. L’écart passe de 1&nbsp;€ pour un panier de 50&nbsp;€ à 20&nbsp;€ pour 1 000&nbsp;€.</p><button type="button" class="calme-seul" data-essai="0.32">Voir cet essai</button></div></article>
+      <article style="--h:120"><div><h2>Parfois, c’est égal</h2><p>Clarins et Marionnaud : −7&nbsp;% chacun. L’aiguille reste au milieu, le choix se fait ailleurs que sur la remise.</p><button type="button" class="calme-seul" data-essai="0.48">Voir cet essai</button></div></article>
+      <article style="--h:120"><div><h2>Le 1<sup>er</sup> janvier, tout tombe</h2><p>Ces quatre offres de jardinage s’arrêtent le 31 décembre 2026. compil’ les garde visibles, marquées expirées, sans économie affichée.</p><button type="button" class="calme-seul" data-essai="0.8">Voir cet essai</button></div></article>
+      <article style="--h:120"><div><h2>Sans montant sûr, pas de pesée</h2><p>Fnac : −3&nbsp;% sur certains produits seulement. La balance se bloque, il faut lire les conditions.</p><button type="button" class="calme-seul" data-essai="1">Voir cet essai</button></div></article>
+    </div>
+  </section>
+
+  <section class="fin" aria-labelledby="fin-titre">
+    <div class="ticket long">
+      <h2 id="fin-titre">À lire avant de payer</h2>
+      <dl>
+        <div><dt>Enseignes</dt><dd>151</dd></div>
+        <div><dt>Offres chiffrables</dt><dd>83</dd></div>
+        <div><dt>Offres à lire</dt><dd>117</dd></div>
+        <div class="total"><dt>Total des offres</dt><dd>200</dd></div>
+      </dl>
+      <ul>
+        <li>Offres lues sur les pages publiques de MAAF Privilèges le 7 décembre 2026. Rien ne se met à jour seul.</li>
+        <li>Elles sont réservées aux clients de ce programme.</li>
+        <li>Dans l’application, la même règle compare aussi plusieurs programmes pour une même enseigne.</li>
+        <li>Projet personnel, sans lien avec le programme ni les enseignes cités.</li>
+        <li>Vos favoris restent dans votre navigateur. Après une première visite, l’application s’ouvre aussi hors connexion.</li>
+      </ul>
+      <a class="ouvrir" href="../">Ouvrir l’application</a>
+      <details><summary>La règle, dans le code</summary>
+<pre tabindex="0"><code>const gain = o =&gt; o.summary ? null
+  : o.unit === 'percent'
+  ? Math.max(0, Number($('#amount').value || 0))
+    * o.value / 100
+  : o.unit === 'euro' ? o.value : null;
+const score = o =&gt; expired(o) ? -1
+  : gain(o) ?? -1;</code></pre>
+      <p>Extrait de <a href="https://github.com/jul1n/compil/blob/main/dist/app.js">dist/app.js</a>, mis en lignes. Cette page applique la même règle.</p></details>
+    </div>
+  </section>
+</main>
+<footer>Données : MAAF Privilèges, pages publiques, <a href="CREDITS.md">sources</a>. Les noms cités appartiennent à leurs propriétaires. <a href="https://github.com/jul1n/compil">Code</a> sous licence MIT. 3D : Three.js, <a href="vendor/three-LICENSE.txt">licence MIT</a>. Aucune mesure d’audience.</footer>
+</body>
+</html>

@@ -30,6 +30,8 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url), scope = new URL(self.registration.scope);
   if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  // La page de présentation est indépendante de l'application.
+  if (/^decouvrir(\\/|$)/.test(url.pathname.slice(scope.pathname.length))) return;
   if (request.mode === 'navigate') {
     event.respondWith((async () => (await (await caches.open(CORE)).match(INDEX)) || fetch(request))());
   } else if (SHELL.includes(url.href)) {
