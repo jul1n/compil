@@ -23,6 +23,8 @@ for(const file of ['app.js','category-sources.js','maaf-data.js','ieg-ebons.js',
 assert.equal(await request('https://avantagesieg.walleo.io/search'),null,'External programme must never be intercepted');
 assert.equal(await request('https://jul1n.github.io/other-app/'),null,'Other apps must not be intercepted');
 assert.equal(await request('app.js','cors','POST'),null);
+for(const page of ['decouvrir','decouvrir/'])assert.equal(await request(page,'navigate'),null,'Presentation page must not be replaced by the app');
+assert((await (await request('decouvrir-autre','navigate')).text()).includes('id="cards"'));
 assert.equal((await request('assets/merchants/not-cached.svg')).headers.get('Content-Type'),'image/svg+xml');
 online=true;const logo='assets/merchants/castorama.svg';assert.equal((await request(logo)).status,200);online=false;assert.equal((await request(logo)).status,200,'Viewed logo available offline');
 events.message({data:{type:'ACTIVATE_UPDATE'}});assert.equal(activated,1);
